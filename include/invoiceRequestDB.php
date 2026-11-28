@@ -167,10 +167,12 @@
                         FROM solicitudes_factura sf
                         LEFT JOIN ec_pedidos p
                         ON p.folio_nv = sf.folio_venta
+                        LEFT JOIN vf_clientes_razones_sociales crs
+                        ON crs.id_cliente_facturacion = p.id_razon_factura
                         WHERE IF({$store} != 0, p.id_sucursal = {$store}, 1 = 1)
                         AND IF('{$status}' != 0, p.id_status_facturacion IN( {$status}), 1 = 1)
                         AND IF('{$year}' != 0, p.fecha_alta LIKE '%{$year}%', 1 = 1)
-                        AND IF('{$seeker_text}' != 0, p.folio_nv LIKE '%{$seeker_text}%', 1 = 1)
+                        AND IF('{$seeker_text}' != 0, (p.folio_nv LIKE '%{$seeker_text}%' OR crs.rfc LIKE '%{$seeker_text}%'), 1 = 1)
                         AND IF({$rss_id} != 0, p.id_razon_social IN(SELECT id_equivalente FROM razones_sociales WHERE id_razon_social = {$rss_id}), 1 = 1)";
                 $eje = $this->link->query( $sql );
                 $row = $eje->fetch( PDO::FETCH_ASSOC );
@@ -223,9 +225,8 @@
             if($year != 0 ){
                 $sql .= " AND p.fecha_alta LIKE '%{$year}%'";
             }
-
             if($seeker_text != '' ){
-                $sql .= " AND p.folio_nv LIKE '%{$seeker_text}%'";
+                $sql .= " AND (p.folio_nv LIKE '%{$seeker_text}%' OR crs.rfc LIKE '%{$seeker_text}%')";
             }
             $sql .= " GROUP BY p.id_pedido
                 ORDER BY p.id_pedido DESC";
