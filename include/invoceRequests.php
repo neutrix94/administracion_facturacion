@@ -79,7 +79,7 @@
         <div>
             <div class="input-group">
                 <input type="text" id="seeker_input" class="form-control"  
-                placeholder="Buscar por RFC, folio nota">
+                placeholder="Buscar por RFC, folio nota" onkeyup="seekByEnter(event)">
                 <button
                     type="button"
                     class="btn btn-success"
@@ -144,6 +144,12 @@
         </table>
 	</div>
 <script>
+    function seekByEnter(e){
+        if(e.keyCode == 13){
+            getInvoiceRequests();
+        }
+    }
+    
     function getInvoiceRequests( start_position = 0, limit = 20, page = 1 ){//buscar venta
 //alert();
         $( '#contenido_emergente' ).html( '<br><br><h2 class="text-center">Cargando...</h3>' );
