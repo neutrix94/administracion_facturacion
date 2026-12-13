@@ -34,7 +34,7 @@
 					echo '<select class="seleccion" style="width:100%;" id="'.$arr[5].'" datosDB="'.$arr[3].'" onchange="'.$arr[4].'" caracter_cambio="'.$arr[0].'" campo_filtrar="'.$arr[1].'">';
 						$eje_1=$link->query($arr[3]);//die("Error al consultar los datos del combo.<br>".mysql_error()."<br>".$arr[3]);
 						echo '<option class="opciones1" value="0">--Ver Todo--</option>';
-						while($r1 = $eje_1->fetch(PDO::FETCH_ASSOC)){//mysql_fetch_row($eje_1)
+						while($r1 = $eje_1->fetch(PDO::FETCH_NUM)){//mysql_fetch_row($eje_1)
 							echo '<option class="opciones2" value="'.$r1[0].'">'.$r1[1].'</option>';
 						}
 					echo '</select>';					
