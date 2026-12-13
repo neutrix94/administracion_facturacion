@@ -78,3 +78,14 @@
 		<input type="hidden" id="datos" name="datos" value=""/>
 	</form>
 </div>
+
+
+<style>
+	#accordionExample .accordion-button {
+		height: auto;
+		white-space: normal;
+		text-align: left;
+		line-height: 1.3;
+		padding: 10px 12px;
+	}
+</style>
