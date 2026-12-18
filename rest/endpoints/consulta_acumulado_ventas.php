@@ -31,27 +31,27 @@
                         lrs.alerta_limite_compras,
                         lrs.limite_compras,
                         (SELECT 
-                            SUM(oc.total)
+                            ROUND(SUM(oc.total))
                         FROM {$base['nombre_db']}.ec_oc oc
                         WHERE oc.fecha LIKE CONCAT('%', (SELECT DATE_FORMAT(NOW(), '%Y')), '%')
                         ) AS monto_compras_actual,
                         lrs.alerta_limite_ventas,
                         lrs.limite_ventas,
-                        lrs.monto_ventas_actual AS pagosAcumulado,
+                        ROUND(lrs.monto_ventas_actual) AS pagosAcumulado,
                         (SELECT
-                            SUM(vp.monto)
+                            ROUND(SUM(vp.monto))
                         FROM {$base['nombre_db']}.ec_ventas v1
                         LEFT JOIN {$base['nombre_db']}.ec_venta_pagos vp
                         ON v1.id_venta = vp.id_venta
                         WHERE v1.fecha LIKE CONCAT('%', (SELECT DATE_FORMAT(NOW(), '%Y')), '%')
                         ) AS pagosCalculados,
                         (SELECT
-                            SUM(v2.total)
+                            ROUND(SUM(v2.total))
                         FROM {$base['nombre_db']}.ec_ventas v2
                         WHERE v2.fecha LIKE CONCAT('%', (SELECT DATE_FORMAT(NOW(), '%Y')), '%')
                         ) AS ventasCalculadas,
                         (SELECT
-                            SUM(d.monto_devolucion)
+                            ROUND(SUM(d.monto_devolucion))
                         FROM {$base['nombre_db']}.ec_ventas v3
                         LEFT JOIN {$base['nombre_db']}.ec_devolucion d
                         ON v3.id_venta = d.id_venta
